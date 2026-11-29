@@ -26,6 +26,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Sans+Devanagari:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../style.css">
 <script src="/site.js"></script>
+<script src="/phone-demo.js" defer></script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -166,6 +167,7 @@
       </details>
       <a class="wide" href="/wispr-flow-alternative/">Compare</a>
       <a class="wide" href="#faq">FAQ</a>
+      <a class="wide" href="/blog/">Blog</a>
       <a class="wide" href="https://github.com/ayushpatnaikgit/tellwell">GitHub</a>
       <a class="nav-cta" href="https://github.com/ayushpatnaikgit/tellwell-android/releases/latest">Download</a>
     </nav>
@@ -187,6 +189,37 @@
         <a href="https://github.com/ayushpatnaikgit/tellwell-android">source</a></p>
       <p class="device-note" data-show="mac">On your Mac? <a href="/">TellWell for Mac</a> types English; Hindi is on
         Android first.</p>
+      <div style="margin-top: 40px">
+        <figure class="ph-stage" aria-label="Animation: in a chat, TellWell listens to Hindi speech with a correction in it (Thursday, no no, Friday) and types the clean Devanagari sentence.">
+          <div>
+            <div class="ph" data-demo="{&quot;before&quot;: &quot;&quot;, &quot;words&quot;: [[&quot;मैं&quot;], [&quot;गुरुवार&quot;, 1], [&quot;को&quot;, 1], [&quot;नहीं&quot;, 1], [&quot;नहीं&quot;, 1], [&quot;शुक्रवार&quot;], [&quot;को&quot;], [&quot;छुट्टी&quot;], [&quot;पर&quot;], [&quot;रहूँगा&quot;]], &quot;clean&quot;: &quot;मैं शुक्रवार को छुट्टी पर रहूँगा।&quot;, &quot;steps&quot;: [&quot;Tap the globe key, with हिंदी chosen.&quot;, &quot;Speak Hindi.&quot;, &quot;Tap when you&#x27;re done.&quot;, &quot;Clean Devanagari, with the correction applied.&quot;]}" aria-hidden="true">
+              <div class="ph-screen">
+                <div class="ph-top"><i>प</i>प्रिया</div>
+                <div class="ph-chat">
+                  <div class="ph-bubble" lang="hi">छुट्टी कब से है?</div>
+                  <div class="ph-field" lang="hi"><span class="ph-caret"></span></div>
+                </div>
+                <div class="ph-bottom">
+                  <div class="ph-kb">
+                    <div class="ph-row"><b>q</b><b>w</b><b>e</b><b>r</b><b>t</b><b>y</b><b>u</b><b>i</b><b>o</b><b>p</b></div>
+                    <div class="ph-row"><b>a</b><b>s</b><b>d</b><b>f</b><b>g</b><b>h</b><b>j</b><b>k</b><b>l</b></div>
+                    <div class="ph-row"><b class="w">⇧</b><b>z</b><b>x</b><b>c</b><b>v</b><b>b</b><b>n</b><b>m</b><b class="w">⌫</b></div>
+                    <div class="ph-row"><b class="w">?123</b><b class="ph-globe">🌐&#xFE0E;</b><b class="space"></b><b>.</b><b class="w acc">↵</b></div>
+                  </div>
+                  <div class="ph-tw">
+                    <div class="ph-said" lang="hi"><small>YOU SAY</small></div>
+                    <div class="ph-state">Listening…</div>
+                    <div class="ph-wave"><i></i><i></i><i></i><i class="stem"></i><i></i><i></i><i></i></div>
+                    <div class="ph-keys"><span>⌨&#xFE0E;</span><span>⌫ &nbsp; ↵</span></div>
+                  </div>
+                </div>
+                <span class="ph-tap"></span>
+              </div>
+            </div>
+            <figcaption class="ph-caption">Tap the globe key, with हिंदी chosen.</figcaption>
+          </div>
+        </figure>
+      </div>
     </div>
 
     <section id="examples">
@@ -259,7 +292,7 @@
   </main>
 
   <footer>
-    <p class="foot-nav">TellWell for <a href="/">Mac</a> · <a href="/android/">Android</a> · <a href="/wispr-flow-alternative/">Compare with Wispr Flow</a> · <a href="/android/privacy/">Privacy policy</a> · <a href="https://github.com/ayushpatnaikgit/tellwell">Source on GitHub</a></p>
+    <p class="foot-nav">TellWell for <a href="/">Mac</a> · <a href="/android/">Android</a> · <a href="/wispr-flow-alternative/">Compare with Wispr Flow</a> · <a href="/blog/">Blog</a> · <a href="/android/privacy/">Privacy policy</a> · <a href="https://github.com/ayushpatnaikgit/tellwell">Source on GitHub</a></p>
     <p>Made by <a href="https://github.com/ayushpatnaikgit">Ayush Patnaik</a>. Last updated
       <time datetime="2026-11-29">29 November 2026</time>.</p>
     <p>Hindi speech recognition: IndicConformer by AI4Bharat (MIT). Hindi cleanup: built on Gemma 3 by Google (Gemma Terms
