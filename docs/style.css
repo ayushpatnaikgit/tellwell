@@ -355,3 +355,12 @@ h1 :lang(hi), h1:lang(hi) { font-family: 'Noto Sans Devanagari', 'Space Grotesk'
 .refs { font-size: 15px; color: var(--muted); padding-left: 22px; }
 .refs li { font-size: 15px; margin-bottom: 6px; overflow-wrap: anywhere; }
 @media (min-width: 1000px) { .post .table-wrap { margin-left: -90px; margin-right: -90px; } }
+
+/* Home: the Mac window and the Android phone side by side, both animating. */
+.duo { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 48px; align-items: start; margin-top: 36px; }
+.duo .stage { margin: 0 0 96px; min-height: 300px; }
+.duo .ph-stage { margin: 0 0 20px; }
+.duo h3 { margin-top: 6px; }
+.duo p { color: var(--muted); margin: 0; }
+.duo-mac { padding-top: 120px; }
+@media (max-width: 900px) { .duo { grid-template-columns: minmax(0, 1fr); gap: 56px; } .duo-mac { padding-top: 0; } .key { left: 8px; } }
