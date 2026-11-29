@@ -14,6 +14,8 @@
     // On Android, the menu's Download button goes to TellWell for Android.
     var cta = document.querySelector("nav .nav-cta");
     if (device === "android" && cta && !/^\/(android|hindi)\//.test(location.pathname)) cta.href = "/android/";
+    // On a Mac, a Download button that points at the platform chooser goes straight to the Mac install steps.
+    if (device === "mac" && cta && /#get$/.test(cta.getAttribute("href"))) cta.href = "/mac/#install";
 
     // The Platforms menu closes on Escape or a click outside it.
     var menu = document.querySelector("details.platforms");
