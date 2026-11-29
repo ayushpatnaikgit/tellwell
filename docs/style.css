@@ -370,3 +370,32 @@ h1 :lang(hi), h1:lang(hi) { font-family: 'Noto Sans Devanagari', 'Space Grotesk'
 .ph-said small { display: block; color: #737c87; font-size: 9px; letter-spacing: .08em; }
 .ph-said s { color: #ff7b6b; text-decoration-thickness: 1.5px; }
 .ph-said .w { opacity: 0; transition: opacity .15s; } .ph-said .w.on { opacity: 1; }
+
+/* Blog graphics: a settings path, and a map of where your voice goes. */
+.path { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 18px 0 6px; font: 500 14px/1 Inter, sans-serif; }
+.path span { padding: 8px 12px; border-radius: 9px; background: var(--paper); border: 1px solid var(--line); color: var(--ink); }
+.path span + span::before { content: "›"; margin: 0 10px 0 -2px; color: var(--faint); }
+.path span:last-child { border-color: var(--accent); }
+.voicemap { margin: 26px 0 10px; padding: 18px 18px 10px; border-radius: 16px; background: var(--paper); border: 1px solid var(--line); }
+.vm-row { display: grid; grid-template-columns: 110px auto minmax(60px, 1fr) minmax(120px, auto); align-items: center; gap: 10px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+.vm-row:last-of-type { border-bottom: 0; }
+.vm-app { font: 600 15px Inter, sans-serif; }
+.vm-you { font-size: 13px; padding: 5px 10px; border-radius: 999px; background: var(--mark); color: var(--ink); white-space: nowrap; }
+.vm-line { position: relative; height: 2px; background: var(--line); }
+.vm-line i { position: absolute; top: -4px; left: 0; width: 10px; height: 10px; border-radius: 50%; background: var(--accent); animation: vmgo 2.4s linear infinite; }
+.vm-line.short i { animation-name: vmstay; }
+.vm-line.split i.b { animation-delay: -1.2s; opacity: .55; }
+.vm-to { font-size: 13px; line-height: 1.35; padding: 7px 10px; border-radius: 10px; border: 1px solid var(--line); color: var(--muted); }
+.vm-to.here { border-color: var(--accent); color: var(--ink); }
+.vm-to.both { display: grid; gap: 4px; border: 0; padding: 0; }
+.vm-to.both em, .vm-to em { font-style: normal; padding: 6px 10px; border-radius: 10px; border: 1px solid var(--accent); color: var(--ink); }
+.vm-to.both em.cloud, .vm-to.cloud { border: 1px dashed var(--faint); color: var(--muted); }
+.voicemap figcaption { margin-top: 8px; font-size: 13px; color: var(--faint); }
+@keyframes vmgo { from { left: 0; } to { left: calc(100% - 10px); } }
+@keyframes vmstay { 0%, 100% { left: 0; } 50% { left: calc(50% - 5px); } }
+@media (max-width: 640px) {
+  .vm-row { grid-template-columns: 1fr auto; row-gap: 8px; }
+  .vm-line { grid-column: 1 / -1; }
+  .vm-to { grid-column: 1 / -1; }
+}
+@media (prefers-reduced-motion: reduce) { .vm-line i { animation: none; left: calc(100% - 10px); } .vm-line.short i { left: calc(50% - 5px); } }
