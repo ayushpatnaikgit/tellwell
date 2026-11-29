@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <a href="https://ayushpatnaikgit.github.io/tellwell/">Website</a> ·
+  <a href="https://tellwell.dev/">Website</a> ·
   <a href="https://github.com/ayushpatnaikgit/tellwell-android">TellWell for Android</a>
 </p>
 
@@ -26,7 +26,7 @@ models once (about 830 MB), and updates itself after that.
 Or install from Terminal, which skips that prompt:
 
 ```sh
-curl -fsSL https://ayushpatnaikgit.github.io/tellwell/install.sh | sh
+curl -fsSL https://tellwell.dev/install.sh | sh
 ```
 
 It checks the disk image against the release's published SHA-256 and the app against TellWell's signing certificate,
