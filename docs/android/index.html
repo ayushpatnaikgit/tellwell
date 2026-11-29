@@ -35,7 +35,7 @@
   "description": "A free, open-source voice typing keyboard for Android. Speech to text and cleanup run on the phone; it removes filler words, applies spoken corrections and hands you back to your usual keyboard.",
   "url": "https://tellwell.dev/android/",
   "downloadUrl": "https://github.com/ayushpatnaikgit/tellwell-android/releases/latest/download/TellWell.apk",
-  "softwareVersion": "0.3.6",
+  "softwareVersion": "0.3.11",
   "operatingSystem": "Android 10 or later (64-bit)",
   "applicationCategory": "UtilitiesApplication",
   "fileSize": "90 MB",
@@ -111,7 +111,7 @@
     {
       "@type": "Question",
       "name": "Which languages does TellWell support?",
-      "acceptedAnswer": { "@type": "Answer", "text": "TellWell is tuned for English." }
+      "acceptedAnswer": { "@type": "Answer", "text": "TellWell types English. TellWell Multilingual, a second app, types English and Hindi (in Devanagari); more Indian languages will follow." }
     }
   ]
 }
@@ -125,8 +125,9 @@
       <details class="platforms">
         <summary>Platforms</summary>
         <div class="menu">
-          <a href="/">TellWell for Mac<span>Apple Silicon, macOS 14 or later</span></a>
-          <a href="/android/" aria-current="page">TellWell for Android<span>Android 10 or later, 64-bit</span></a>
+          <a href="/">TellWell for Mac<span>English · Apple Silicon, macOS 14 or later</span></a>
+          <a href="/android/" aria-current="page">TellWell for Android<span>English and <span lang="hi">हिंदी</span> · Android 10 or later</span></a>
+          <a href="/hindi/">Hindi voice typing<span>TellWell Multilingual, in Devanagari</span></a>
         </div>
       </details>
       <a class="wide" href="/wispr-flow-alternative/">Compare</a>
@@ -148,6 +149,7 @@
       </div>
       <p class="device-note" data-show="mac">On your Mac? <a href="/">TellWell for Mac</a> does the same with a key you hold
         down.</p>
+      <p class="device-note">Speak Hindi? <a href="/hindi/">TellWell Multilingual</a> types Hindi in Devanagari.</p>
       <div class="hero-actions">
         <button class="watch" type="button" id="watch"><span aria-hidden="true">▶</span> Watch the demo <span class="len">37 s</span></button>
         <a class="watch star" href="https://github.com/ayushpatnaikgit/tellwell-android"><span aria-hidden="true">★</span> Star on GitHub</a>
@@ -158,7 +160,7 @@
           <source src="../media/tellwell-android-demo.mp4" type="video/mp4">
         </video>
       </dialog>
-      <p class="fine">Version 0.3.6 · Android 10 or later, 64-bit · 90 MB app, about 1 GB of models downloaded once ·
+      <p class="fine">Version 0.3.11 · Android 10 or later, 64-bit · 90 MB app, about 1 GB of models downloaded once ·
         MIT licence · <a href="https://github.com/ayushpatnaikgit/tellwell-android">source</a></p>
       <div class="demo" aria-label="Example of a dictation being cleaned up" style="margin-top: 36px; text-align: left; max-width: 640px">
         <div class="row"><small>YOU SAY</small><s>um so</s> I think we should <s>uh</s> meet on <s>Tuesday no wait</s> Wednesday at three</div>
@@ -217,6 +219,14 @@
         welcome in the <a href="https://github.com/ayushpatnaikgit/tellwell-android/issues">issues</a>.</p>
     </section>
 
+    <section id="languages">
+      <h2>English and Hindi</h2>
+      <p class="answer"><b>TellWell</b> types English. <b>TellWell Multilingual</b> types English and Hindi, in
+        Devanagari, with an English / <span lang="hi">हिंदी</span> switch on the keyboard. Hindi downloads about 2.4 GB
+        once and needs a phone with 8 GB of memory. The two apps install side by side. See
+        <a href="/hindi/">Hindi voice typing</a> for examples and setup.</p>
+    </section>
+
     <section id="mac">
       <h2>Also on Mac</h2>
       <p class="answer"><a href="../">TellWell for Mac</a> does the same on Apple Silicon Macs: hold a key, speak, and
@@ -233,7 +243,7 @@
         <div><h3>Is TellWell a free Wispr Flow alternative for Android?</h3><p>For English, yes. Like Wispr Flow, TellWell turns speech into clean text in any app. TellWell is free with no word limit and runs on your phone. Wispr Flow has a free plan with limited words per week and a Pro plan from $12 per user per month billed annually (wisprflow.ai/pricing, 14 November 2026), and supports more languages.</p></div>
         <div><h3>Why does TellWell ask for internet access?</h3><p>Only to download its two models once, from TellWell's own model release on GitHub, checked by SHA-256. All of TellWell's network code is in one file you can read on GitHub. Nothing is ever uploaded.</p></div>
         <div><h3>Is TellWell on the Google Play Store?</h3><p>Not yet. Download the APK from GitHub and open it on your phone; Android asks you to allow installs from your browser the first time.</p></div>
-        <div><h3>Which languages does TellWell support?</h3><p>TellWell is tuned for English.</p></div>
+        <div><h3>Which languages does TellWell support?</h3><p>TellWell types English. TellWell Multilingual, a second app, types English and Hindi (in Devanagari); more Indian languages will follow. See <a href="/hindi/">Hindi voice typing</a>.</p></div>
       </div>
     </section>
   </main>

@@ -286,3 +286,7 @@ html[data-device="android"] [data-hide="android"] { display: none !important; }
   .platforms summary { padding: 6px 9px; }
   .platforms .menu { left: auto; right: -70px; min-width: 240px; }
 }
+
+/* Devanagari text (Hindi page and examples): a matching font and a little more line height. */
+:lang(hi) { font-family: 'Noto Sans Devanagari', Inter, system-ui, sans-serif; line-height: 1.8; }
+h1 :lang(hi), h1:lang(hi) { font-family: 'Noto Sans Devanagari', 'Space Grotesk', sans-serif; font-weight: 600; letter-spacing: 0; }

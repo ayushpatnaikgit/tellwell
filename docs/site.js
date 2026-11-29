@@ -13,7 +13,7 @@
   document.addEventListener("DOMContentLoaded", function () {
     // On Android, the menu's Download button goes to TellWell for Android.
     var cta = document.querySelector("nav .nav-cta");
-    if (device === "android" && cta && !/^\/android\//.test(location.pathname)) cta.href = "/android/";
+    if (device === "android" && cta && !/^\/(android|hindi)\//.test(location.pathname)) cta.href = "/android/";
 
     // The Platforms menu closes on Escape or a click outside it.
     var menu = document.querySelector("details.platforms");
