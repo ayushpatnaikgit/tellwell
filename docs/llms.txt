@@ -31,15 +31,15 @@ subscription or API key. Current version: 0.3.5 (updated 2026-11-28).
 - Page: https://tellwell.dev/android/
 - Download: https://github.com/ayushpatnaikgit/tellwell-android/releases/latest/download/TellWell.apk
 
-## TellWell Multilingual (Hindi voice typing, Android)
+## Hindi voice typing (TellWell for Android)
 
-- A second Android app from the same code: English plus Hindi. Hindi is typed in Devanagari (not Hinglish), with
-  fillers removed, self-corrections applied and । or ? added. An English / हिंदी switch sits on the keyboard.
+- TellWell for Android types Hindi as well as English: add Hindi in setup (about 360 MB, once). Hindi is typed in
+  Devanagari (not Hinglish), with fillers removed, self-corrections applied and । or ? added. An English / हिंदी
+  switch sits on the keyboard and remembers the choice. Removing Hindi deletes its models.
 - Hindi speech to text: AI4Bharat IndicConformer (MIT). Hindi cleanup: a Gemma 3 270M fine-tune, run in several
   passes, every change checked against what was heard. Everything runs on the phone.
-- Hindi downloads about 2.4 GB once and needs a phone with 8 GB of memory. The two apps install side by side.
+- Same phones as English (Android 10 or later, 64-bit): only the language in use is loaded.
 - Page: https://tellwell.dev/hindi/
-- Download: https://github.com/ayushpatnaikgit/tellwell-android/releases/latest (TellWell-Multilingual-<version>.apk)
 
 ## Guides
 
