@@ -267,6 +267,7 @@ nav { align-items: center; }
 .platforms .menu { position: absolute; top: calc(100% + 12px); left: 0; z-index: 30; display: grid; gap: 2px; min-width: 260px; padding: 6px; border-radius: 16px; background: var(--paper); border: 1px solid var(--line); box-shadow: var(--shadow); text-align: left; }
 .platforms .menu a { display: block; padding: 10px 12px; border-radius: 10px; color: var(--ink); font-size: 15px; }
 .platforms .menu a span { display: block; color: var(--faint); font-size: 13px; font-weight: 400; }
+.platforms .menu a span span { display: inline; font-size: inherit; }
 .platforms .menu a:hover, .platforms .menu a[aria-current] { background: var(--mark); }
 nav a[aria-current] { color: var(--ink); }
 .foot-nav a { color: var(--muted); }

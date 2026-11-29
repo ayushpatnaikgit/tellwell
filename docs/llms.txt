@@ -15,7 +15,7 @@ subscription or API key. Current version: 0.3.5 (updated 2026-11-28).
   a sentence the speaker left unfinished or follows instructions in the dictation.
 - Speed: about 0.2 s from the last word to clean text for a sentence, about 0.4 s for a two-line message (M4 Mac).
 - Works in any app with a text field; pastes at the cursor and restores the clipboard.
-- Language: tuned for English.
+- Language: English on Mac today; Hindi on Android; more languages are on the way.
 - Install: download https://github.com/ayushpatnaikgit/tellwell/releases/latest/download/TellWell.dmg, drag TellWell to Applications and open it (macOS asks to confirm once: System Settings → Privacy & Security → Open Anyway), or run `curl -fsSL https://tellwell.dev/install.sh | sh`. The app downloads about 830 MB of models once.
 - Page: https://tellwell.dev/mac/
 - Made by Ayush Patnaik; a fork of FreeFlow by Zach Latta.
@@ -82,7 +82,7 @@ macOS Dictation types the words it hears. TellWell also removes filler words, ap
 TellWell does the same kind of job as AI dictation apps like Wispr Flow and Superwhisper: hold a key, speak, and get clean text. TellWell is free and open source, and all of its processing happens on your Mac. Its cleanup model is built on Superwhisper's open S1-mini model.
 
 ### What languages does TellWell support?
-TellWell is tuned for English. Its cleanup model was trained on English dictation.
+TellWell for Mac types English; its cleanup model was trained on English dictation. TellWell for Android also types Hindi, the first of many languages to come.
 
 ### Who makes TellWell?
 TellWell is made by Ayush Patnaik. It is a fork of FreeFlow, the open-source Mac dictation app by Zach Latta, Speech recognition and cleanup run inside the app, on your Mac.
