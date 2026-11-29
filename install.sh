@@ -1,7 +1,7 @@
 #!/bin/sh
 # One-line installer for TellWell: private dictation that runs on your Mac.
 #
-#   curl -fsSL https://ayushpatnaikgit.github.io/tellwell/install.sh | sh
+#   curl -fsSL https://tellwell.dev/install.sh | sh
 #
 # Installs (or updates) TellWell from its latest GitHub release, after checking the disk image's SHA-256 and that
 # the app is signed with TellWell's certificate, then opens it. TellWell downloads its speech and cleanup models

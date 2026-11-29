@@ -16,7 +16,7 @@ subscription or API key. Current version: 0.3.5 (updated 2026-11-28).
 - Speed: about 0.2 s from the last word to clean text for a sentence, about 0.4 s for a two-line message (M4 Mac).
 - Works in any app with a text field; pastes at the cursor and restores the clipboard.
 - Language: tuned for English.
-- Install: download https://github.com/ayushpatnaikgit/tellwell/releases/latest/download/TellWell.dmg, drag TellWell to Applications and open it (macOS asks to confirm once: System Settings → Privacy & Security → Open Anyway), or run `curl -fsSL https://ayushpatnaikgit.github.io/tellwell/install.sh | sh`. The app downloads about 830 MB of models once.
+- Install: download https://github.com/ayushpatnaikgit/tellwell/releases/latest/download/TellWell.dmg, drag TellWell to Applications and open it (macOS asks to confirm once: System Settings → Privacy & Security → Open Anyway), or run `curl -fsSL https://tellwell.dev/install.sh | sh`. The app downloads about 830 MB of models once.
 - Made by Ayush Patnaik; a fork of FreeFlow by Zach Latta.
 
 ## TellWell for Android
@@ -28,12 +28,12 @@ subscription or API key. Current version: 0.3.5 (updated 2026-11-28).
   else the Snapdragon GPU, else the CPU. About 0.6 s from tap to text on a Motorola Edge 70.
 - Spells names right: it favours names in the text box being typed into and, if the user turns it on, contact names. Processed on the phone only.
 - Internet is used only to download the models once (about 1 GB), verified by SHA-256. No account, no analytics.
-- Page: https://ayushpatnaikgit.github.io/tellwell/android/
+- Page: https://tellwell.dev/android/
 - Download: https://github.com/ayushpatnaikgit/tellwell-android/releases/latest/download/TellWell.apk
 
 ## Links
 
-- [Website](https://ayushpatnaikgit.github.io/tellwell/): features, examples, comparison with cloud dictation, FAQ
+- [Website](https://tellwell.dev/): features, examples, comparison with cloud dictation, FAQ
 - [Source code and releases](https://github.com/ayushpatnaikgit/tellwell): the TellWell app (Swift, MIT)
 - [TellWell for Android](https://github.com/ayushpatnaikgit/tellwell-android): the Android voice keyboard (Kotlin, MIT)
 - [tellwell-models](https://github.com/ayushpatnaikgit/tellwell-models): the models TellWell and TellWell for Android download, with sources and licences
