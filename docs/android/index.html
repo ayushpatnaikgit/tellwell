@@ -185,11 +185,46 @@
     </section>
 
     <section id="gboard">
-      <h2>Use it alongside Gboard voice typing</h2>
-      <p class="answer">You don't have to give anything up. Keep typing on Gboard, keep its voice typing if you like it,
+      <div class="split">
+        <div class="prose">
+          <h2>Use it alongside Gboard voice typing</h2>
+          <p class="answer">You don't have to give anything up. Keep typing on Gboard, keep its voice typing if you like it,
         and switch to TellWell when you want clean text rather than every word you said: TellWell removes filler words
         and repeated words, keeps only the final version when you correct yourself ("Tuesday, no wait, Wednesday"), and
         adds punctuation. It needs no account, and nothing you say leaves the phone.</p>
+          <p class="answer">Switching takes one tap: the globe key, or the keyboard icon at the bottom right of the
+            screen. When TellWell has typed your text, you're back on your own keyboard.</p>
+        </div>
+        <figure class="ph-stage" aria-label="Animation: in a chat, tapping the globe key switches to TellWell, which listens, then types a cleaned-up sentence and switches back to the keyboard.">
+          <div>
+            <div class="ph" id="ph" aria-hidden="true">
+              <div class="ph-screen">
+                <div class="ph-top"><i>S</i>Sam</div>
+                <div class="ph-chat">
+                  <div class="ph-bubble">When works for you this week?</div>
+                  <div class="ph-field" id="ph-field">Sure! <span class="ph-caret"></span></div>
+                </div>
+                <div class="ph-bottom">
+                  <div class="ph-kb">
+                    <div class="ph-row"><b>q</b><b>w</b><b>e</b><b>r</b><b>t</b><b>y</b><b>u</b><b>i</b><b>o</b><b>p</b></div>
+                    <div class="ph-row"><b>a</b><b>s</b><b>d</b><b>f</b><b>g</b><b>h</b><b>j</b><b>k</b><b>l</b></div>
+                    <div class="ph-row"><b class="w">⇧</b><b>z</b><b>x</b><b>c</b><b>v</b><b>b</b><b>n</b><b>m</b><b class="w">⌫</b></div>
+                    <div class="ph-row"><b class="w">?123</b><b id="ph-globe">🌐&#xFE0E;</b><b class="space"></b><b>.</b><b class="w acc">↵</b></div>
+                  </div>
+                  <div class="ph-tw">
+                    <div class="ph-said" id="ph-said"><small>YOU SAY</small></div>
+                    <div class="ph-state" id="ph-state">Listening…</div>
+                    <div class="ph-wave"><i></i><i></i><i></i><i class="stem"></i><i></i><i></i><i></i></div>
+                    <div class="ph-keys"><span>⌨&#xFE0E;</span><span>⌫ &nbsp; ↵</span></div>
+                  </div>
+                </div>
+                <span class="ph-tap" id="ph-tap"></span>
+              </div>
+            </div>
+            <figcaption class="ph-caption" id="ph-cap">Tap the globe key.</figcaption>
+          </div>
+        </figure>
+      </div>
     </section>
 
     <section id="private">
@@ -265,6 +300,55 @@
     document.getElementById("film-close").addEventListener("click", function () { dlg.close(); });
     dlg.addEventListener("click", function (e) { if (e.target === dlg) dlg.close(); });
     dlg.addEventListener("close", function () { vid.pause(); });
+  })();
+
+  // The switching demo: globe key -> TellWell listens -> tap -> clean text -> back to the keyboard.
+  (function () {
+    var ph = document.getElementById("ph"); if (!ph) return;
+    var field = document.getElementById("ph-field"), said = document.getElementById("ph-said"),
+        state = document.getElementById("ph-state"), tap = document.getElementById("ph-tap"),
+        cap = document.getElementById("ph-cap"), globe = document.getElementById("ph-globe"), screen = ph.querySelector(".ph-screen");
+    var WORDS = [["um", 1], ["so", 1], ["I"], ["think"], ["we"], ["should"], ["uh", 1], ["meet"], ["on"], ["Tuesday", 1], ["no", 1], ["wait", 1], ["Wednesday"], ["at"], ["three"]];
+    var CLEAN = "I think we should meet on Wednesday at three.";
+    function wait(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
+    function tapAt(el) {
+      var a = screen.getBoundingClientRect(), b = el.getBoundingClientRect();
+      tap.style.left = (b.left - a.left + b.width / 2) + "px"; tap.style.top = (b.top - a.top + b.height / 2) + "px";
+      tap.classList.remove("go"); void tap.offsetWidth; tap.classList.add("go");
+    }
+    function reset() {
+      ph.classList.remove("tw", "listening"); field.innerHTML = 'Sure! <span class="ph-caret"></span>';
+      said.innerHTML = "<small>YOU SAY</small>"; state.textContent = "Listening…";
+    }
+    function finalState() {
+      ph.classList.add("tw"); state.textContent = "Done";
+      said.innerHTML = "<small>YOU SAY</small>" + WORDS.map(function (w) { return w[1] ? "<s>" + w[0] + "</s>" : w[0]; }).join(" ");
+      field.innerHTML = 'Sure! <span class="ph-new settled">' + CLEAN + '</span>';
+      cap.textContent = "TellWell types what you meant.";
+    }
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) { finalState(); return; }
+    var visible = false;
+    new IntersectionObserver(function (e) { visible = e[0].isIntersecting; }, { threshold: 0.3 }).observe(ph);
+    async function whenVisible() { while (!visible) await wait(300); }
+    async function play() {
+      reset(); cap.textContent = "Tap the globe key."; await wait(1400);
+      tapAt(globe); await wait(450);
+      ph.classList.add("tw", "listening"); cap.textContent = "TellWell listens."; await wait(500);
+      var spans = [];
+      for (var i = 0; i < WORDS.length; i++) {
+        var w = document.createElement("span"); w.className = "w"; w.textContent = WORDS[i][0];
+        said.appendChild(w); said.appendChild(document.createTextNode(" ")); spans.push(w);
+        void w.offsetWidth; w.classList.add("on"); await wait(230 + Math.random() * 120);
+      }
+      await wait(500); tapAt(ph.querySelector(".ph-wave .stem")); ph.classList.remove("listening");
+      state.textContent = "Writing…"; cap.textContent = "Tap when you're done.";
+      for (var j = 0; j < WORDS.length; j++) if (WORDS[j][1]) { var s = document.createElement("s"); s.textContent = spans[j].textContent; spans[j].textContent = ""; spans[j].appendChild(s); await wait(70); }
+      await wait(500);
+      field.innerHTML = 'Sure! <span class="ph-new">' + CLEAN + '</span> <span class="ph-caret"></span>';
+      cap.textContent = "It types what you meant, and you're back on your keyboard."; await wait(500);
+      ph.classList.remove("tw"); await wait(900); field.querySelector(".ph-new").classList.add("settled"); await wait(2800);
+    }
+    (async function () { for (;;) { await whenVisible(); await play(); } })();
   })();
 </script>
 </body>
