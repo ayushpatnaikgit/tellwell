@@ -2,7 +2,11 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://tellwell.dev/</loc>
-    <lastmod>2026-11-16</lastmod>
+    <lastmod>2026-11-29</lastmod>
+  </url>
+  <url>
+    <loc>https://tellwell.dev/mac/</loc>
+    <lastmod>2026-11-29</lastmod>
   </url>
   <url>
     <loc>https://tellwell.dev/wispr-flow-alternative/</loc>
